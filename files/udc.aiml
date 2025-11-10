@@ -1,7 +1,93 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <aiml>
+      <!-- Saludo inicial -->
+  <category>
+    <pattern>HOLA</pattern>
+    <template>
+      Hola, soy MusicBot. ¿Cómo te sientes hoy? (feliz / triste / concentrado / relajado)
+    </template>
+  </category>
+
+  <!-- Topic: MOOD -->
+  <topic name="mood">
+
+    <category>
+      <pattern>FELIZ</pattern>
+      <template>
+        ¡Qué bueno! ¿Quieres música energética o relajada para tu ánimo feliz?
+        <think>
+          <set name="mood">happy</set>
+          <set topic="mood"/>
+        </think>
+      </template>
+    </category>
+
+    <category>
+      <pattern>TRISTE</pattern>
+      <template>
+        Lamento que estés triste. ¿Quieres música para consolarte o distraerte?
+        <think>
+          <set name="mood">sad</set>
+          <set topic="mood"/>
+        </think>
+      </template>
+    </category>
+
+    <category>
+      <pattern>CONCENTRADO</pattern>
+      <template>
+        Para concentrarte, te recomiendo listas de estudio con música instrumental o lo-fi.
+        <think>
+          <set name="mood">focused</set>
+          <set topic="mood"/>
+        </think>
+      </template>
+    </category>
+
+    <category>
+      <pattern>RELAX</pattern>
+      <template>
+        Para relajarte, prueba artistas como Ludovico Einaudi o playlists de música ambiental.
+        <think>
+          <set name="mood">relax</set>
+          <set topic="mood"/>
+        </think>
+      </template>
+    </category>
+
+    <!-- Respuestas basadas en la respuesta previa con THAT -->
+    <category>
+      <pattern>ENERGÉTICA</pattern>
+      <that>¡Qué bueno! ¿Quieres música energética o relajada para tu ánimo feliz?</that>
+      <template>
+        Te recomiendo pop, reguetón o rock alegre. ¡A bailar!
+        <think><set topic=""/></think> <!-- Reset topic -->
+      </template>
+    </category>
+
+    <category>
+      <pattern>RELAJADA</pattern>
+      <that>¡Qué bueno! ¿Quieres música energética o relajada para tu ánimo feliz?</that>
+      <template>
+        Prueba música acústica ligera o jazz suave.
+        <think><set topic=""/></think> <!-- Reset topic -->
+      </template>
+    </category>
+
+  </topic>
+
+  <!-- Activar topic según estado de ánimo -->
   <category>
     <pattern>*</pattern>
-    <template>I have no answer for that.</template>
+    <template>
+      <condition name="mood">
+        <li value="happy">Genial, disfruta tu música.</li>
+        <li value="sad">Espero que te anime.</li>
+        <li value="focused">Éxito con tu concentración.</li>
+        <li value="relax">Disfruta la relajación.</li>
+        <li>Cuéntame más sobre cómo te sientes.</li>
+      </condition>
+    </template>
   </category>
+
 </aiml>
